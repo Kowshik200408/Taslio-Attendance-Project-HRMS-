@@ -1,0 +1,478 @@
+@import "tailwindcss";
+
+@theme {
+  --color-midnight: #071A3D;
+  --color-electric: #155EEF;
+  --color-azure: #00A8FF;
+  --color-white: #FFFFFF;
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Inter', sans-serif;
+}
+
+@layer base {
+  *, ::before, ::after {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  }
+
+  body {
+    background-color: #FFFFFF !important;
+    color: #071A3D !important;
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif !important;
+  }
+
+  #root {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #FFFFFF !important;
+    color: #071A3D !important;
+  }
+}
+
+/* ========================================================================= */
+/* STRICT 4-COLOR PALETTE ENFORCEMENT                                        */
+/* Allowed:                                                                 */
+/* - Midnight Navy: #071A3D                                                 */
+/* - Electric Blue: #155EEF                                                 */
+/* - Azure:         #00A8FF                                                 */
+/* - White:         #FFFFFF                                                 */
+/* ========================================================================= */
+
+/* 1. All Light / Tinted Container Backgrounds -> Solid White (#FFFFFF) */
+.bg-slate-50, .bg-slate-100, .bg-slate-200,
+.bg-gray-50, .bg-gray-100, .bg-gray-200,
+.bg-zinc-50, .bg-zinc-100,
+.bg-neutral-50, .bg-neutral-100,
+.bg-stone-50, .bg-stone-100,
+.bg-indigo-50, .bg-indigo-100,
+.bg-purple-50, .bg-purple-100,
+.bg-emerald-50, .bg-emerald-100,
+.bg-amber-50, .bg-amber-100,
+.bg-rose-50, .bg-rose-100,
+.bg-sky-50, .bg-sky-100,
+.bg-cyan-50, .bg-cyan-100,
+.bg-blue-50, .bg-blue-100,
+.bg-pink-50, .bg-pink-100,
+.bg-teal-50, .bg-teal-100,
+.bg-orange-50, .bg-orange-100 {
+  background-color: #FFFFFF !important;
+}
+
+/* Inside .corporate-page and .corporate-sheet, content elements must be transparent to allow the watermark to shine through clearly */
+.corporate-page div:not(.corporate-opaque),
+.corporate-page p,
+.corporate-page span,
+.corporate-page section,
+.corporate-page article,
+.corporate-page table,
+.corporate-page thead,
+.corporate-page tbody,
+.corporate-page tr,
+.corporate-page td,
+.corporate-page th,
+.corporate-sheet div:not(.corporate-opaque),
+.corporate-sheet p,
+.corporate-sheet table {
+  background-color: transparent !important;
+}
+
+/* 2. Primary Action / Accent Backgrounds -> Electric Blue (#155EEF) */
+.bg-indigo-600, .bg-indigo-700,
+.bg-purple-600, .bg-purple-700,
+.bg-blue-600, .bg-blue-700,
+.bg-emerald-600, .bg-emerald-700,
+.bg-cyan-600, .bg-cyan-700,
+.bg-sky-600, .bg-sky-700,
+.bg-teal-600, .bg-teal-700,
+.bg-rose-600, .bg-rose-700,
+.bg-amber-600, .bg-amber-700,
+.bg-pink-600, .bg-pink-700,
+.bg-orange-600, .bg-orange-700 {
+  background-color: #155EEF !important;
+  color: #FFFFFF !important;
+}
+
+/* 3. Dark Secondary Backgrounds -> Midnight Navy (#071A3D) */
+.bg-slate-900, .bg-slate-800,
+.bg-gray-900, .bg-gray-800,
+.bg-zinc-900, .bg-zinc-800,
+.bg-black {
+  background-color: #071A3D !important;
+  color: #FFFFFF !important;
+}
+
+/* 4. Normal Text Elements -> Midnight Navy (#071A3D) */
+.text-slate-900, .text-slate-800, .text-slate-700, .text-slate-600, .text-slate-500, .text-slate-400,
+.text-gray-900, .text-gray-800, .text-gray-700, .text-gray-600, .text-gray-500, .text-gray-400,
+.text-zinc-900, .text-zinc-800, .text-zinc-700, .text-zinc-600, .text-zinc-500, .text-zinc-400,
+.text-neutral-900, .text-neutral-800, .text-neutral-700, .text-neutral-600, .text-neutral-500,
+.text-black {
+  color: #071A3D !important;
+}
+
+/* 5. Colored Text / Links / Icons -> Electric Blue (#155EEF) */
+.text-indigo-600, .text-indigo-700, .text-indigo-800, .text-indigo-500,
+.text-purple-600, .text-purple-700, .text-purple-800, .text-purple-500,
+.text-emerald-600, .text-emerald-700, .text-emerald-800, .text-emerald-500,
+.text-amber-600, .text-amber-700, .text-amber-800, .text-amber-500,
+.text-rose-600, .text-rose-700, .text-rose-800, .text-rose-500,
+.text-blue-600, .text-blue-700, .text-blue-800, .text-blue-500,
+.text-sky-600, .text-sky-700, .text-sky-800, .text-sky-500,
+.text-cyan-600, .text-cyan-700, .text-cyan-800, .text-cyan-500,
+.text-teal-600, .text-teal-700, .text-teal-800, .text-teal-500,
+.text-pink-600, .text-pink-700, .text-pink-800, .text-pink-500,
+.text-orange-600, .text-orange-700, .text-orange-800, .text-orange-500 {
+  color: #155EEF !important;
+}
+
+/* 6. Clean Subtle Light-Gray Borders (#E5E7EB) for Cards, Panels, Dividers & Tables */
+.border-slate-100, .border-slate-200, .border-slate-300,
+.border-gray-100, .border-gray-200, .border-gray-300,
+.border-zinc-100, .border-zinc-200, .border-zinc-300 {
+  border-color: #E5E7EB !important;
+}
+
+/* Decorative blue border classes re-routed to clean subtle gray (#E5E7EB) */
+.border-\[\#00A8FF\],
+.border-azure {
+  border-color: #E5E7EB !important;
+}
+
+.divide-\[\#00A8FF\] > :not([hidden]) ~ :not([hidden]),
+.divide-azure > :not([hidden]) ~ :not([hidden]),
+.divide-slate-200 > :not([hidden]) ~ :not([hidden]),
+.divide-gray-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #E5E7EB !important;
+}
+
+.divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+.divide-gray-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #F1F5F9 !important;
+}
+
+/* Focus and ring styles */
+.focus\:border-indigo-500:focus,
+.focus\:border-indigo-600:focus,
+.focus\:border-emerald-500:focus,
+.focus\:border-blue-500:focus {
+  border-color: #155EEF !important;
+}
+
+/* 7. Retain Solid White text on dark elements and buttons */
+.text-white,
+button.text-white,
+a.text-white,
+span.text-white,
+p.text-white,
+div.text-white {
+  color: #FFFFFF !important;
+}
+
+/* 8. Prohibit Gradients and Translucent Overlays */
+.bg-gradient-to-r, .bg-gradient-to-l, .bg-gradient-to-t, .bg-gradient-to-b,
+.bg-gradient-to-tr, .bg-gradient-to-tl, .bg-gradient-to-br, .bg-gradient-to-bl,
+.bg-linear-to-r, .bg-linear-to-l, .bg-linear-to-t, .bg-linear-to-b {
+  background-image: none !important;
+}
+
+/* Soft, subtle shadows for clean modern card separation */
+.shadow-2xs, .shadow-xs {
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.04) !important;
+}
+
+.shadow-sm {
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05) !important;
+}
+
+.shadow-md {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFFFFF;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #00A8FF;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #155EEF;
+}
+
+/* ========================================================================= */
+/* Print Optimization for Corporate Documents, Official Letters & Payslips   */
+/* ========================================================================= */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Universal print hides: remove all web chrome, sidebars, navigation, headers, footers, toolbars, and buttons */
+  header, 
+  aside, 
+  nav, 
+  footer, 
+  button, 
+  input, 
+  select, 
+  .no-print, 
+  [aria-label="Close modal"] {
+    display: none !important;
+  }
+
+  /* When printing from a modal (PayslipModal, LetterGeneratorModal via createPortal), completely hide #root */
+  body:has(> .print-modal-container) #root,
+  body.printing-modal-active #root {
+    display: none !important;
+  }
+
+  /* When printing from Document Studio (inline inside #root), hide all surrounding container chrome */
+  body:has(.corporate-page) #root > div > aside,
+  body:has(.corporate-page) header,
+  body:has(.corporate-sheet) #root > div > aside,
+  body:has(.corporate-sheet) header {
+    display: none !important;
+  }
+
+  /* Reset layout padding so document prints cleanly at top of page */
+  #root > div,
+  #root > div > div.flex-1 {
+    display: block !important;
+    padding-left: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+  }
+
+  main {
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  .print-studio-preview {
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    background: #ffffff !important;
+    display: block !important;
+  }
+
+  /* Ensure root container doesn't impose flex height stretch under print */
+  #root {
+    display: block !important;
+    min-height: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Isolate modal containers so only the printable document prints cleanly */
+  .print-modal-container {
+    position: static !important;
+    display: block !important;
+    inset: auto !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    z-index: 99999 !important;
+  }
+
+  .print-modal-dialog {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+
+  .print-modal-body {
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  /* Ensure .corporate-page and .corporate-sheet print as independent exact A4 sheets */
+  .corporate-page,
+  .corporate-sheet {
+    display: block !important;
+    position: relative !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    max-height: 297mm !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    visibility: visible !important;
+  }
+
+  .corporate-page:last-child,
+  .corporate-sheet:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+
+  /* Inner content container strictly locked to exact page height */
+  .corporate-page > div,
+  .corporate-sheet > div {
+    height: 297mm !important;
+    max-height: 297mm !important;
+    min-height: 297mm !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+
+  .corporate-page > img,
+  .corporate-sheet > img {
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: fill !important;
+    z-index: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Support multiple employees batch printing: each employee starts on fresh sheet */
+  .employee-page-group {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    page-break-before: always !important;
+    break-before: page !important;
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+  .employee-page-group:first-child {
+    page-break-before: auto !important;
+    break-before: auto !important;
+  }
+
+  /* Keep table rows together and repeat table headers on continuations */
+  .corporate-page table,
+  .corporate-sheet table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    page-break-inside: auto !important;
+    break-inside: auto !important;
+  }
+
+  .corporate-page thead,
+  .corporate-sheet thead {
+    display: table-header-group !important;
+  }
+
+  .corporate-page tr,
+  .corporate-sheet tr {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Enforce visible, sharp borders on tables and grid cells even when Background Graphics is unchecked in Chrome! */
+  .corporate-page table,
+  .corporate-page th,
+  .corporate-page td,
+  .corporate-sheet table,
+  .corporate-sheet th,
+  .corporate-sheet td {
+    border-color: #334155 !important;
+    color: #0f172a !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .corporate-page div,
+  .corporate-page p,
+  .corporate-page span,
+  .corporate-page h1,
+  .corporate-page h2,
+  .corporate-page h3,
+  .corporate-page h4,
+  .corporate-sheet div,
+  .corporate-sheet p,
+  .corporate-sheet span,
+  .corporate-sheet h1,
+  .corporate-sheet h2,
+  .corporate-sheet h3,
+  .corporate-sheet h4 {
+    color: #0f172a !important;
+  }
+
+  /* Preserve crisp white text on dark header banners and table headers */
+  .corporate-page .bg-\[\#0A2540\],
+  .corporate-page .bg-\[\#0A2540\] *,
+  .corporate-page .bg-slate-800,
+  .corporate-page .bg-slate-800 * {
+    color: #ffffff !important;
+  }
+
+  .corporate-page .border,
+  .corporate-page .border-t,
+  .corporate-page .border-b,
+  .corporate-page .border-l,
+  .corporate-page .border-r,
+  .corporate-page .border-t-2,
+  .corporate-page .border-b-2,
+  .corporate-sheet .border,
+  .corporate-sheet .border-t,
+  .corporate-sheet .border-b,
+  .corporate-sheet .border-l,
+  .corporate-sheet .border-r,
+  .corporate-sheet .border-t-2,
+  .corporate-sheet .border-b-2 {
+    border-color: #334155 !important;
+  }
+}
